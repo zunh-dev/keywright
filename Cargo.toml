@@ -7,7 +7,7 @@ version = "1.0.0"
 edition = "2024"
 rust-version = "1.100"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/zunhdev/keywright"
+repository = "https://github.com/zunh-dev/keywright"
 publish = false
 
 # Shared versions for third-party crates. A member opts in with `name.workspace = true`.

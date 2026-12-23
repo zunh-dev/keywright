@@ -71,7 +71,7 @@
       "identifier": "opener:allow-open-url",
       "allow": [
         { "url": "x-apple.systempreferences:*" },
-        { "url": "https://github.com/zunhdev/keywright/blob/main/docs/user/*" }
+        { "url": "https://github.com/zunh-dev/keywright/blob/main/docs/user/*" }
       ]
     }
   ]
