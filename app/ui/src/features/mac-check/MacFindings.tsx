@@ -43,7 +43,7 @@ function Finding({ found }: { found: MacFinding }) {
         </Button>
         <span>{found.reason}</span>
         <span className={styles.buttons}>
-          {found.fix === null ? null : (
+          {found.fix === null || found.fix === undefined ? null : (
             <Button
               size="compact"
               isDisabled={!editable}

@@ -154,7 +154,6 @@ pub struct SessionStateChanged(pub SessionStatus);
 ///
 /// Fails if the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn session_state(app: tauri::State<'_, AppState>) -> Result<SessionStatus, AppError> {
     let snapshot = app.session.snapshot().await?;
     Ok(status(

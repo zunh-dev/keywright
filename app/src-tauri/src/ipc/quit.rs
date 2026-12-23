@@ -45,7 +45,6 @@ impl QuitGuard {
 /// Quits, once the UI has saved or discarded the changes being tried, or been told to
 /// quit without them.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

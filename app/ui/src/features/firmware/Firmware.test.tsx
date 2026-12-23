@@ -201,4 +201,30 @@ describe("the assistant", () => {
       await screen.findByText("Keywright doesn't know how to update this keyboard's firmware."),
     ).toBeDefined();
   });
+
+  test("a failed backup offers to try again or continue without one", async () => {
+    let attempts = 0;
+    mockIPC((command) => {
+      if (command === "firmware_guide") return GUIDE;
+      if (command === "firmware_back_up") {
+        attempts += 1;
+        if (attempts === 1) {
+          // oxlint-disable-next-line no-throw-literal, typescript/only-throw-error
+          throw { code: "not-ready" };
+        }
+        return null;
+      }
+      return null;
+    });
+    draw();
+    await userEvent.click(await screen.findByRole("button", { name: "Continue" }));
+    expect(
+      await screen.findByText(
+        "Connect and unlock your keyboard so Keywright can back up its keymap.",
+      ),
+    ).toBeDefined();
+    expect(screen.getByRole("button", { name: "Continue Without a Backup" })).toBeDefined();
+    await userEvent.click(screen.getByRole("button", { name: "Try Again" }));
+    expect(await screen.findByText("Keywright keeps no backups for this keyboard.")).toBeDefined();
+  });
 });

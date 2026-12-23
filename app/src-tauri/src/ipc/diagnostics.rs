@@ -53,7 +53,6 @@ const ID_DIGITS: usize = 12;
 
 /// The report on Keywright now, for the person to read before copying it.
 #[tauri::command]
-#[specta::specta]
 pub async fn diagnostics(app: AppHandle) -> String {
     let (report, redaction) = gather(&app.state::<AppState>(), paths::logs_dir().as_deref()).await;
     redaction.apply(&report.text())
@@ -66,7 +65,6 @@ pub async fn diagnostics(app: AppHandle) -> String {
 ///
 /// Fails if macOS doesn't take the text.
 #[tauri::command]
-#[specta::specta]
 pub async fn copy_diagnostics(app: AppHandle, report: String) -> Result<(), AppError> {
     let copied = to_copy(&app.state::<AppState>(), &report).await;
     pasteboard::copy_text(&copied).map_err(|_| AppError::NotCopied)
@@ -85,7 +83,6 @@ async fn to_copy(app: &AppState, report: &str) -> String {
 ///
 /// Fails if the browser doesn't open.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

@@ -58,8 +58,8 @@ function level(percent: number | null, messages: Messages): string {
 /** The battery line of the details, for a real keyboard. */
 function batteryLine(battery: BatteryStatus, messages: Messages): string {
   return messages.format("chip.battery", {
-    left: level(battery.left, messages),
-    right: level(battery.right, messages),
+    left: level(battery.left ?? null, messages),
+    right: level(battery.right ?? null, messages),
   });
 }
 

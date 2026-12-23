@@ -9,7 +9,8 @@ import { useStore } from "./store.ts";
 function drag(panel: "layers" | "inspector", to: number) {
   const { container } = render(<Splitter panel={panel} />);
   const handle = container.firstElementChild;
-  if (!(handle instanceof HTMLElement)) throw new Error("the splitter should render an element");
+  if (!(handle instanceof HTMLElement))
+    throw new TypeError("the splitter should render an element");
   fireEvent.pointerDown(handle, { clientX: 500, pointerId: 1 });
   fireEvent.pointerMove(handle, { clientX: to, pointerId: 1 });
   fireEvent.pointerUp(handle, { clientX: to, pointerId: 1 });

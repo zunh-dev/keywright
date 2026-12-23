@@ -166,7 +166,6 @@ pub fn turn_open_at_login(items: &impl LoginItems, on: bool) -> OpenAtLogin {
 
 /// The General tab, as it is now.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -191,7 +190,6 @@ pub fn general_settings(settings: tauri::State<'_, SettingsState>) -> GeneralSet
 /// Fails if macOS doesn't make the item, or the setting can't be saved; the item is as it
 /// was then.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -216,7 +214,6 @@ pub fn set_menu_bar(
 ///
 /// Fails if the setting can't be saved; it's set until Keywright quits then.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -243,7 +240,6 @@ pub fn set_low_battery(
 ///
 /// Fails if the setting can't be saved; it's set until Keywright quits then.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -264,7 +260,6 @@ pub fn set_appearance(
 ///
 /// Fails if the setting can't be saved; it's set until Keywright quits then.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -280,7 +275,6 @@ pub fn set_zmk_names(
 
 /// Turns _Open at login_ on or off, and returns it as macOS has it then.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 pub fn set_open_at_login(on: bool) -> OpenAtLogin {
     turn_open_at_login(&ThisMac, on)
@@ -288,7 +282,6 @@ pub fn set_open_at_login(on: bool) -> OpenAtLogin {
 
 /// Opens System Settings at Login Items, where the person can allow Keywright.
 #[tauri::command]
-#[specta::specta]
 pub fn open_login_items_settings() {
     login_item::open_login_items_settings();
 }

@@ -37,7 +37,6 @@ impl TrafficLights {
 /// Where the main window's traffic lights end, in points from its left edge, or `null`
 /// while they're hidden, as in full screen.
 #[tauri::command]
-#[specta::specta]
 pub async fn traffic_lights(app: AppHandle) -> Option<f64> {
     let handle = app.clone();
     // AppKit runs on the main thread. If the app is quitting, there's no window to ask.

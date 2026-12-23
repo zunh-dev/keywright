@@ -48,7 +48,6 @@ impl From<Permission> for BluetoothPermission {
 
 /// What macOS says about Keywright using Bluetooth now. It asks nobody.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 pub fn bluetooth_permission() -> BluetoothPermission {
     bluetooth::permission().into()
@@ -58,7 +57,6 @@ pub fn bluetooth_permission() -> BluetoothPermission {
 /// Returns the permission after waiting a few seconds for Bluetooth: the person may still
 /// be answering, so the UI looks again until it changes.
 #[tauri::command]
-#[specta::specta]
 pub async fn allow_bluetooth() -> BluetoothPermission {
     // Opening it is what asks. If it's off, or the person says no, that shows in the
     // permission, not here.
@@ -72,7 +70,6 @@ pub async fn allow_bluetooth() -> BluetoothPermission {
 ///
 /// Fails if System Settings doesn't open.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

@@ -278,7 +278,6 @@ impl AppState {
 ///
 /// Fails if the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn review_changes(app: tauri::State<'_, AppState>) -> Result<Vec<ReviewRow>, AppError> {
     app.review().await
 }
@@ -290,7 +289,6 @@ pub async fn review_changes(app: tauri::State<'_, AppState>) -> Result<Vec<Revie
 /// Fails if there's no such row now, the keymap can't be changed now, or the keyboard
 /// doesn't carry it out.
 #[tauri::command]
-#[specta::specta]
 pub async fn revert_change(app: tauri::State<'_, AppState>, key: RowKey) -> Result<(), AppError> {
     app.revert(key).await
 }
@@ -302,7 +300,6 @@ pub async fn revert_change(app: tauri::State<'_, AppState>, key: RowKey) -> Resu
 ///
 /// Fails if the keymap can't be changed now, or the keyboard doesn't save.
 #[tauri::command]
-#[specta::specta]
 pub async fn save_changes(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.save().await?)
 }

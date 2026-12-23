@@ -35,8 +35,7 @@ fn source(keys: &[(u16, Typed)]) -> Labels {
     Labels::from_typed(KeyboardType::Ansi, |code| {
         keys.iter()
             .find(|(candidate, _)| *candidate == code.0)
-            .map(|(_, typed)| typed.clone())
-            .unwrap_or_default()
+            .map_or_default(|(_, typed)| typed.clone())
     })
 }
 

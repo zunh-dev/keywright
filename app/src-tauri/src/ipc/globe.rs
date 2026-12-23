@@ -109,7 +109,6 @@ impl AppState {
 /// now, the change would strand the user, or the keyboard doesn't carry it out; or, with
 /// the key changed, if the setting can't be saved or macOS doesn't take the mapping.
 #[tauri::command]
-#[specta::specta]
 pub async fn use_as_globe(
     app: AppHandle,
     state: tauri::State<'_, AppState>,
@@ -135,7 +134,6 @@ pub async fn use_as_globe(
 
 /// Whether Keywright makes a key act as Globe on this Mac, for Settings › Keyboard.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 #[expect(
     clippy::needless_pass_by_value,
@@ -151,7 +149,6 @@ pub fn globe_key(app: AppHandle) -> bool {
 ///
 /// Fails if the setting can't be saved, or macOS doesn't take the change.
 #[tauri::command]
-#[specta::specta]
 pub async fn turn_off_globe(app: AppHandle) -> Result<(), AppError> {
     let saved = {
         let settings = app.state::<SettingsState>();

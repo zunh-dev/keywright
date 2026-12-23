@@ -5,7 +5,7 @@
   "ignoreDependencies": ["react-refresh"],
   "workspaces": {
     "app/ui": {
-      "entry": ["src/main.tsx", "src/gallery/main.tsx", "dev-css-modules.ts"]
+      "entry": ["src/main.tsx", "src/gallery/main.tsx"]
     }
   }
 }

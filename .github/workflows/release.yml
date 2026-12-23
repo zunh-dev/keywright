@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
 
       # Every tool in mise.toml, for the full gate.
-      - uses: jdx/mise-action@9b200bcecbfd6303e69a4a261b2e09e3757440a7 # v5.2.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           minimum_release_age: 3d
           cache: false
@@ -118,7 +118,7 @@ jobs:
           codesign --verify --deep --strict --verbose=2 "$app"
           requirement=$(codesign --display --requirements - "$app" 2>&1)
           echo "$requirement"
-          if ! echo "$requirement" | grep -Eq 'certificate (root|leaf) = H"'; then
+          if ! grep -Eq 'certificate (root|leaf) = H"' <<< "$requirement"; then
             echo "::error::The app isn't signed with Keywright's certificate."
             exit 1
           fi

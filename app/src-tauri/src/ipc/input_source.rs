@@ -125,7 +125,6 @@ fn chosen<R: Runtime>(app: &AppHandle<R>) -> Option<String> {
 /// Settings › Keyboard's secondary labels: the input source chosen, and the layouts turned
 /// on, read each time the window asks, since they can change in System Settings.
 #[tauri::command]
-#[specta::specta]
 pub async fn secondary_labels(app: AppHandle) -> SecondaryLabels {
     let layouts = on_main_thread(&app, || input_source::layouts().unwrap_or_default()).await;
     SecondaryLabels {
@@ -145,7 +144,6 @@ pub async fn secondary_labels(app: AppHandle) -> SecondaryLabels {
 ///
 /// Fails if the setting can't be saved; it's chosen until Keywright quits then.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

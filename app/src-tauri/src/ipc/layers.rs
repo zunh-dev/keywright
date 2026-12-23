@@ -113,7 +113,6 @@ impl AppState {
 /// What's wrong with a layer name, for the rename field to say as it's typed, or `null`
 /// if the keyboard can take it.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 #[expect(
     clippy::needless_pass_by_value,
@@ -130,7 +129,6 @@ pub fn layer_name_problem(name: String) -> Option<NameProblem> {
 /// Fails if the keyboard can't take the name, the keymap can't be changed now, or the
 /// keyboard doesn't rename it.
 #[tauri::command]
-#[specta::specta]
 pub async fn rename_layer(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -147,7 +145,6 @@ pub async fn rename_layer(
 /// Fails if there's no such layer or place, the keymap can't be changed now, the move
 /// would strand the user, or the keyboard doesn't move it.
 #[tauri::command]
-#[specta::specta]
 pub async fn move_layer(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -165,7 +162,6 @@ pub async fn move_layer(
 /// Fails if there's no such layer, the keymap can't be changed now, the removal would
 /// strand the user, or the keyboard doesn't remove it.
 #[tauri::command]
-#[specta::specta]
 pub async fn remove_layer(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -181,7 +177,6 @@ pub async fn remove_layer(
 /// Fails if the keymap can't be changed now, or the keyboard has no room for another
 /// layer.
 #[tauri::command]
-#[specta::specta]
 pub async fn add_layer(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.add_layer().await?)
 }

@@ -445,7 +445,6 @@ pub fn open_window<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
 ///
 /// Fails if the backups folder can't be read.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -461,7 +460,6 @@ pub fn backups(app: tauri::State<'_, AppState>) -> Result<Vec<BackupEntry>, AppE
 ///
 /// Fails if there's no such backup, it can't be read, or the keymap isn't loaded.
 #[tauri::command]
-#[specta::specta]
 pub async fn backup_preview(
     app: tauri::State<'_, AppState>,
     id: String,
@@ -476,7 +474,6 @@ pub async fn backup_preview(
 ///
 /// Fails if there's no such backup, or it can't be read.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -497,7 +494,6 @@ pub fn restore_backup(
 ///
 /// Fails if there's no such backup, or Finder doesn't show it.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -513,7 +509,6 @@ pub fn show_backup_in_finder(app: tauri::State<'_, AppState>, id: String) -> Res
 ///
 /// Fails if nothing is pending, or the keymap isn't loaded.
 #[tauri::command]
-#[specta::specta]
 pub async fn import_preview(app: tauri::State<'_, AppState>) -> Result<ImportPreview, AppError> {
     app.import_preview().await
 }
@@ -527,7 +522,6 @@ pub async fn import_preview(app: tauri::State<'_, AppState>) -> Result<ImportPre
 /// the user and not `force`, the keymap can't be backed up first, or the keyboard doesn't
 /// carry it out.
 #[tauri::command]
-#[specta::specta]
 pub async fn apply_import(app: tauri::State<'_, AppState>, force: bool) -> Result<(), AppError> {
     app.apply_import(force).await
 }
@@ -581,7 +575,6 @@ pub fn open_early_files<R: Runtime>(handle: &AppHandle<R>) {
 /// Whether a backup is waiting for the Import preview: the main window asks as it loads, in
 /// case Keywright was opened with one.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -593,7 +586,6 @@ pub fn import_pending(app: tauri::State<'_, AppState>) -> bool {
 /// File › Import… (⌘O, BAK-3): shows the open panel, then the Import preview for the file
 /// chosen. Nothing happens if the person cancels.
 #[tauri::command]
-#[specta::specta]
 pub async fn import_file(
     handle: AppHandle,
     app: tauri::State<'_, AppState>,
@@ -624,7 +616,6 @@ pub async fn import_file(
 ///
 /// Fails if the keymap isn't loaded, or the file can't be written.
 #[tauri::command]
-#[specta::specta]
 pub async fn export_keymap(
     handle: AppHandle,
     app: tauri::State<'_, AppState>,
@@ -653,7 +644,6 @@ pub async fn export_keymap(
 
 /// _Cancel_ in the Import preview: forgets the pending import.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

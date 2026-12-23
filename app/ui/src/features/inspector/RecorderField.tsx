@@ -12,13 +12,15 @@ import styles from "./Inspector.module.css";
 /** What the core calls `shortcut`: its keycap label, and the Mac action it is, if any. */
 function useShortcutWords(shortcut: Shortcut | null): ShortcutWords | null {
   const [words, setWords] = useState<ShortcutWords | null>(null);
-  const key = JSON.stringify(shortcut);
+  const mods = shortcut?.mods;
+  const page = shortcut?.page;
+  const id = shortcut?.id;
   useEffect(() => {
     let current = true;
-    if (shortcut !== null) {
+    if (mods !== undefined && page !== undefined && id !== undefined) {
       // Without an answer, the field shows no words, but still records.
       void commands
-        .shortcutWords(shortcut)
+        .shortcutWords({ mods, page, id })
         .then((answer) => {
           if (current) setWords(answer);
           return answer;
@@ -28,9 +30,7 @@ function useShortcutWords(shortcut: Shortcut | null): ShortcutWords | null {
     return () => {
       current = false;
     };
-    // The shortcut, by value.
-    // oxlint-disable-next-line react/exhaustive-deps
-  }, [key]);
+  }, [mods, page, id]);
   return shortcut === null ? null : words;
 }
 

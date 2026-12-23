@@ -444,7 +444,6 @@ pub struct KeymapChanged(pub Option<Keymap>);
 ///
 /// Fails if the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn session_keymap(app: tauri::State<'_, AppState>) -> Result<Option<Keymap>, AppError> {
     let snapshot = app.session.snapshot().await?;
     Ok(Keymap::of(&snapshot, &app.context()))

@@ -23,7 +23,6 @@ pub struct BackupSettings {
 
 /// The Backups tab, as it is now.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -48,7 +47,6 @@ pub fn backup_settings(
 /// Fails if the session has stopped, or the setting can't be saved; it's set until
 /// Keywright quits then.
 #[tauri::command]
-#[specta::specta]
 pub async fn set_backups_kept(
     app: tauri::State<'_, AppState>,
     settings: tauri::State<'_, SettingsState>,
@@ -69,7 +67,6 @@ pub async fn set_backups_kept(
 ///
 /// Fails if there's no folder, as for a simulated keyboard, or Finder doesn't open it.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

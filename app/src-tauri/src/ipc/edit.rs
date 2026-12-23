@@ -206,7 +206,6 @@ impl AppState {
 /// Fails if the keymap can't be changed now, a key isn't there, the change would strand
 /// the user, or the keyboard doesn't carry out the change, which is then undone.
 #[tauri::command]
-#[specta::specta]
 pub async fn swap_keys(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -223,7 +222,6 @@ pub async fn swap_keys(
 ///
 /// As for [`swap_keys`].
 #[tauri::command]
-#[specta::specta]
 pub async fn copy_key(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -240,7 +238,6 @@ pub async fn copy_key(
 ///
 /// Fails if there's no keymap, or the key isn't there.
 #[tauri::command]
-#[specta::specta]
 pub async fn copy_action(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -255,7 +252,6 @@ pub async fn copy_action(
 ///
 /// As for [`swap_keys`], and if nothing has been copied.
 #[tauri::command]
-#[specta::specta]
 pub async fn paste_action(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -271,7 +267,6 @@ pub async fn paste_action(
 ///
 /// As for [`swap_keys`].
 #[tauri::command]
-#[specta::specta]
 pub async fn set_keys(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -288,7 +283,6 @@ pub async fn set_keys(
 ///
 /// As for [`swap_keys`], and if the keyboard's firmware has no behavior for the action.
 #[tauri::command]
-#[specta::specta]
 pub async fn set_action(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -305,7 +299,6 @@ pub async fn set_action(
 ///
 /// Fails if there's nothing to undo, or as for [`swap_keys`].
 #[tauri::command]
-#[specta::specta]
 pub async fn undo(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.undo().await?)
 }
@@ -316,7 +309,6 @@ pub async fn undo(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
 ///
 /// Fails if there's nothing to redo, or as for [`swap_keys`].
 #[tauri::command]
-#[specta::specta]
 pub async fn redo(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.redo().await?)
 }

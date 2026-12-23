@@ -12,22 +12,22 @@ minimum_release_age = "3d"
 
 [tools]
 # JavaScript runtime, package manager, bundler and test runner for the UI.
-bun = "1.4.3"
+bun = "1.5.0"
 # Faster Rust test runner with clearer output.
-"github:nextest-rs/nextest" = { version = "0.9.148", version_prefix = "cargo-nextest-" }
+"github:nextest-rs/nextest" = { version = "0.9.154", version_prefix = "cargo-nextest-" }
 # Supply-chain policy for Rust crates: advisories, licences, bans, sources.
-cargo-deny = "0.20.2"
+cargo-deny = "0.22.3"
 # Finds Rust dependencies that are declared but unused.
-"github:Boshen/cargo-shear" = "1.14.0"
+"github:Boshen/cargo-shear" = "1.14.1"
 # Rust code coverage.
-"aqua:taiki-e/cargo-llvm-cov" = "0.9.1"
+"aqua:taiki-e/cargo-llvm-cov" = "0.9.4"
 # Spell checker for code and docs.
-typos = "1.51.1"
+typos = "1.53.0"
 # GitHub Actions workflow linters: correctness (actionlint, which uses shellcheck for
 # `run:` scripts) and security (zizmor).
 actionlint = "1.7.12"
-shellcheck = "0.11.0"
-zizmor = "1.31.1"
+shellcheck = "0.12.0"
+zizmor = "1.33.1"
 
 # Each top-level task runs all of its per-area tasks (`lint` runs `lint:*`, and so on),
 # so a new area plugs in by adding a task with the right prefix. The `ts` tasks run the

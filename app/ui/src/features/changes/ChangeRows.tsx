@@ -12,8 +12,9 @@ function byLayer(rows: readonly ReviewRow[]) {
   const groups: Array<{ layer: number | null; name: string | null; rows: ReviewRow[] }> = [];
   for (const row of rows) {
     const last = groups.at(-1);
-    if (last !== undefined && last.layer === row.layer) last.rows.push(row);
-    else groups.push({ layer: row.layer, name: row.layerName, rows: [row] });
+    const layer = row.layer ?? null;
+    if (last !== undefined && last.layer === layer) last.rows.push(row);
+    else groups.push({ layer, name: row.layerName ?? null, rows: [row] });
   }
   return groups;
 }
