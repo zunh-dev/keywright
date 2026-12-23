@@ -45,7 +45,8 @@ export function ChoiceList({
       }}
     >
       {({ id, choice }) => {
-        const Icon = choice.icon === null ? undefined : MAC_ICONS[choice.icon];
+        const Icon =
+          choice.icon === null || choice.icon === undefined ? undefined : MAC_ICONS[choice.icon];
         return (
           <ListItem id={id} textValue={choice.label}>
             <span className={styles.choiceRow}>
@@ -56,7 +57,7 @@ export function ChoiceList({
               >
                 <span>{choice.label}</span>
                 <span className={styles.description}>{choice.sentence}</span>
-                {choice.defaultShortcut === null ? null : (
+                {choice.defaultShortcut === null || choice.defaultShortcut === undefined ? null : (
                   <span className={styles.description}>
                     {messages.format("mac.default-shortcut", {
                       shortcut: choice.defaultShortcut,

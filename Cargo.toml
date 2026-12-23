@@ -5,7 +5,7 @@ resolver = "3"
 [workspace.package]
 version = "1.0.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/zunhdev/keywright"
 publish = false
@@ -13,10 +13,10 @@ publish = false
 # Shared versions for third-party crates. A member opts in with `name.workspace = true`.
 [workspace.dependencies]
 # Bluetooth LE through CoreBluetooth, for the Bluetooth transport (ADR-0009).
-bluest = "0.6.9"
+bluest = "0.7.0"
 cargo_metadata = "0.23.1"
 # The CLI's command-line parsing, with `derive` for declaring it as types.
-clap = { version = "4.6.7", features = ["derive"] }
+clap = { version = "4.6.10", features = ["derive"] }
 # The `Stream` trait, which bluest's indications come as.
 futures-core = { version = "0.3.34", default-features = false }
 insta = { version = "1.49.0", default-features = false }
@@ -77,46 +77,46 @@ objc2-app-kit = { version = "0.3.2", default-features = false, features = [
 libtest-mimic = "0.8.2"
 # USB devices' interfaces, to tell the half of a split keyboard that talks to the computer
 # from the other (spike S4): `serialport` sees only the serial interface.
-nusb = "0.2.8"
+nusb = "0.2.9"
 # The menu library Tauri uses, for the app's tests of its menu shortcuts. Keep it at the
 # version in Cargo.lock that `tauri` depends on.
-muda = { version = "0.20.0", default-features = false }
+muda = { version = "0.22.3", default-features = false }
 proptest = "1.12.0"
 proptest-derive = "0.9.0"
 # Native window handles, which Tauri's windows give keywright-platform.
 raw-window-handle = { version = "0.6.2", features = ["std"] }
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 # Typed IPC between the app and its UI (ADR-0010): TypeScript bindings generated from the
 # Rust commands, events and types. Release candidates, so pinned exactly, and moved
 # together: tauri-specta needs this exact specta.
-specta = { version = "=2.0.0-rc.25", features = ["derive"] }
-specta-typescript = "=0.0.12"
+specta = { version = "=2.0.0-rc.29", features = ["derive"] }
+specta-typescript = "=0.0.16"
 serialport = "4.10.1"
-prost = "0.14.4"
-prost-build = "0.14.4"
+prost = "0.14.6"
+prost-build = "0.14.6"
 protox = "0.10.0"
 # The desktop app's framework (tech spec §12.1), its build script, and the plugins the
 # shell uses. Tauri's command-line tool, which builds the app, comes from Bun
 # (`@tauri-apps/cli` in package.json); keep its minor version in step with `tauri`.
-tauri = "2.12.4"
-tauri-build = "2.7.3"
-tauri-plugin-dialog = "2.8.3"
-tauri-plugin-notification = "2.7.0"
-tauri-plugin-opener = "2.7.2"
-tauri-plugin-single-instance = "2.5.4"
-tauri-plugin-window-state = "2.5.0"
-tauri-specta = { version = "=2.0.0-rc.25", features = ["derive", "typescript"] }
+tauri = "2.13.1"
+tauri-build = "2.8.1"
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-notification = "2.8.1"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-single-instance = "2.5.5"
+tauri-plugin-window-state = "2.5.1"
+tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
 thiserror = "2.0.21"
 # Parsing only: Keywright writes its files itself, to control their layout and comments.
-toml = { version = "1.1.8", default-features = false, features = ["parse", "serde", "std"] }
-tokio = "1.53.3"
-tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+toml = { version = "1.2.3", default-features = false, features = ["parse", "serde", "std"] }
+tokio = "1.54.2"
+tracing = { version = "0.1.45", default-features = false, features = ["std"] }
 # The app's log files (tech spec §16): `tracing-subscriber` writes each event `tracing`
 # reports as a line of text, and `tracing-appender` writes the lines to a new file each day,
 # deleting the oldest.
-tracing-appender = "0.2.5"
-tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std"] }
+tracing-appender = "0.2.6"
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt", "std"] }
 trycmd = "1.2.1"
 
 # Every member inherits these lints with `[lints] workspace = true` (tech spec §13.2).

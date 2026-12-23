@@ -641,7 +641,6 @@ pub fn mac_choices(version: Option<presets::MacOsVersion>, labels: &Labels) -> V
 /// The Mac actions this Mac's macOS version offers, for the action picker. They don't
 /// depend on the keyboard, so the UI asks once, and again in another input source.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 #[expect(
     clippy::needless_pass_by_value,
@@ -827,7 +826,6 @@ impl From<KeyCategory> for Group {
 /// Every key ZMK names, with its labels in the input source and its group, for the key
 /// picker. The UI asks once, and again in another input source.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 #[expect(
     clippy::needless_pass_by_value,
@@ -920,7 +918,6 @@ impl From<mac::KeyboardType> for KeyboardType {
 /// The kind of keyboard the key labels are for, for the key picker's Keyboard tab. Like
 /// the catalog, it changes with the input source.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 #[expect(
     clippy::needless_pass_by_value,
@@ -944,7 +941,6 @@ pub struct DomCode {
 
 /// Every `KeyboardEvent.code` value the recorder knows, with the key it stands for.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 pub fn dom_codes() -> Vec<DomCode> {
     keys::named_usages()
@@ -978,7 +974,6 @@ pub struct ShortcutWords {
 
 /// What a key or shortcut is called, and the Mac action it is, for the recorder.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 #[expect(
     clippy::needless_pass_by_value,

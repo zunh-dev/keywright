@@ -181,7 +181,6 @@ impl AppState {
 /// Fails if the keymap can't be changed now, a key isn't there, the change would strand
 /// the user, or the keyboard doesn't carry out the change, which is then undone.
 #[tauri::command]
-#[specta::specta]
 pub async fn fix_mac_keys(
     app: tauri::State<'_, AppState>,
     keys: Vec<KeyRef>,
@@ -197,7 +196,6 @@ pub async fn fix_mac_keys(
 /// Fails if no keyboard has been read, or the session has stopped; or if the dismissal
 /// can't be saved, in which case it lasts until Keywright quits.
 #[tauri::command]
-#[specta::specta]
 pub async fn dismiss_mac_findings(
     app: tauri::State<'_, AppState>,
     findings: Vec<FindingRef>,

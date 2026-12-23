@@ -93,7 +93,7 @@ export function GeneralTab() {
         <Switch isSelected={login.on} onChange={(on) => void changeOpenAtLogin(on)}>
           {messages.format("settings.open-at-login")}
         </Switch>
-        {login.problem === null ? null : (
+        {login.problem === null || login.problem === undefined ? null : (
           <>
             <p className={styles.problem}>{messages.format(`settings.login-${login.problem}`)}</p>
             <Button size="compact" onPress={() => void commands.openLoginItemsSettings()}>

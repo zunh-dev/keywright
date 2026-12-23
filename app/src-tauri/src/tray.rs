@@ -257,8 +257,7 @@ impl<R: Runtime> Tray<R> {
             ],
         )?;
         let icon = TrayIconBuilder::with_id(TRAY)
-            .icon(glyph(shown.icon))
-            .icon_as_template(true)
+            .icon_templated(glyph(shown.icon))
             .tooltip("Keywright")
             .menu(&menu)
             .show_menu_on_left_click(true)
@@ -282,8 +281,7 @@ impl<R: Runtime> Tray<R> {
         self.keyboard.set_text(&shown.keyboard)?;
         self.status.set_text(&shown.status)?;
         self.battery.set_text(&shown.battery)?;
-        self.icon
-            .set_icon_with_as_template(Some(glyph(shown.icon)), true)
+        self.icon.set_icon_templated(Some(glyph(shown.icon)))
     }
 }
 

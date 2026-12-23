@@ -50,7 +50,6 @@ pub struct BatteryChanged(pub BatteryStatus);
 ///
 /// Fails if the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn battery_levels(
     app: tauri::State<'_, AppState>,
     battery: tauri::State<'_, BatteryState>,

@@ -115,7 +115,12 @@ impl Bluetooth {
 async fn ready_adapter() -> Result<Adapter, BluetoothError> {
     let adapter = Adapter::default()
         .await
-        .ok_or(BluetoothError::Unavailable)?;
+        .map_err(|error| match error.kind() {
+            ErrorKind::AdapterUnavailable | ErrorKind::NotAuthorized | ErrorKind::NotSupported => {
+                BluetoothError::Unavailable
+            }
+            _ => BluetoothError::Failed(error),
+        })?;
     let deadline = Instant::now() + READY_TIMEOUT;
     loop {
         match timeout(READY_CHECK, adapter.wait_available()).await {

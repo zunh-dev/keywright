@@ -7,7 +7,6 @@ use super::general::SettingsState;
 
 /// Whether the first run is still to come: Keywright hasn't been through it on this Mac.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -22,7 +21,6 @@ pub fn first_run_pending(settings: tauri::State<'_, SettingsState>) -> bool {
 ///
 /// Fails if the setting can't be saved; the first run shows again next time then.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -38,7 +36,6 @@ pub fn finish_first_run(settings: tauri::State<'_, SettingsState>) -> Result<(),
 ///
 /// Fails if the setting can't be saved.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

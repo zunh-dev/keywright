@@ -141,7 +141,7 @@ fn main() -> tauri::Result<()> {
             }
         })
         .setup(move |app| {
-            ipc.mount_events(app);
+            ipc.mount_events(app)?;
             start_session(app)?;
             ipc::follow_input_source(app.handle());
             ipc::follow_globe(app.handle());

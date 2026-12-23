@@ -105,7 +105,6 @@ impl AppState {
 /// Fails if Keywright has no stock keymap for the keyboard, the keymap can't be changed
 /// now, the change would strand the user, or the keyboard doesn't carry it out.
 #[tauri::command]
-#[specta::specta]
 pub async fn restore_stock_keys(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -121,7 +120,6 @@ pub async fn restore_stock_keys(
 ///
 /// As for [`restore_stock_keys`].
 #[tauri::command]
-#[specta::specta]
 pub async fn restore_stock_layer(
     app: tauri::State<'_, AppState>,
     layer: u32,
@@ -138,7 +136,6 @@ pub async fn restore_stock_layer(
 /// Fails if the keymap can't be changed now, the backup can't be written, in which case
 /// nothing changes, or the keyboard doesn't reset.
 #[tauri::command]
-#[specta::specta]
 pub async fn restore_stock_settings(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.restore_stock_settings().await?)
 }

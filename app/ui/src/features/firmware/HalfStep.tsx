@@ -32,7 +32,7 @@ type Phase =
  */
 function concerns(messages: Messages, file: FirmwareFile, reset: boolean): string[] {
   const found: string[] = [];
-  if (file.otherHalf !== null) {
+  if (file.otherHalf !== null && file.otherHalf !== undefined) {
     found.push(messages.format("firmware.half.other-half", { half: file.otherHalf }));
   }
   if (reset && !file.settingsReset) found.push(messages.format("firmware.half.not-reset"));
@@ -121,7 +121,9 @@ export function HalfStep({
       <h1 className={styles.title}>
         {messages.format(reset ? "firmware.half.reset-title" : "firmware.half.title", { half })}
       </h1>
-      {drawn && guide.underside !== null ? <Underside svg={guide.underside} half={half} /> : null}
+      {drawn && guide.underside !== null && guide.underside !== undefined ? (
+        <Underside svg={guide.underside} half={half} />
+      ) : null}
       {phase.kind === "choose" ? (
         <>
           <p className={styles.body}>

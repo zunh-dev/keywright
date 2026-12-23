@@ -131,8 +131,7 @@ fn tail(path: &Path) -> io::Result<String> {
     // The bytes start partway through a line.
     Ok(text
         .split_once('\n')
-        .map(|(_, whole)| whole.to_owned())
-        .unwrap_or_default())
+        .map_or_default(|(_, whole)| whole.to_owned()))
 }
 
 #[cfg(test)]

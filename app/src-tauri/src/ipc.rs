@@ -51,7 +51,7 @@ use std::sync::{Arc, Mutex};
 use keywright_core::keymap::Binding;
 use keywright_core::keys::source::Labels;
 use keywright_device::{Backups, Session};
-use tauri_specta::{Builder, collect_commands, collect_events};
+use tauri_specta::{Builder, ErrorHandlingMode, collect_commands, collect_events};
 use tokio::sync::watch;
 
 use tauri::{AppHandle, Runtime};
@@ -136,7 +136,7 @@ impl AppState {
 
     /// The same, with the Mac check's dismissals saved in `file`, and those it holds.
     pub fn with_dismissals(mut self, file: Option<PathBuf>) -> Self {
-        let dismissed = file.as_deref().map(Dismissals::read).unwrap_or_default();
+        let dismissed = file.as_deref().map_or_default(Dismissals::read);
         self.context
             .send_modify(|context| Arc::make_mut(context).dismissed = dismissed);
         self.dismissals = file;
@@ -187,6 +187,8 @@ async fn on_main_thread<R: Runtime, T: Send + 'static>(
 /// The commands and events the UI can use.
 pub fn builder() -> Builder<tauri::Wry> {
     Builder::new()
+        .error_handling(ErrorHandlingMode::Result)
+        .disable_serde_phases()
         .commands(collect_commands![
             session::session_state,
             battery::battery_levels,

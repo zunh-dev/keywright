@@ -23,7 +23,6 @@ pub struct MenuItemChosen(pub MenuItem);
 ///
 /// Fails if the menu bar refuses the change.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"
@@ -68,7 +67,6 @@ impl From<TextEdit> for window::TextEdit {
 
 /// Edits the text of whatever has keyboard focus, as the Edit menu's standard items do.
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

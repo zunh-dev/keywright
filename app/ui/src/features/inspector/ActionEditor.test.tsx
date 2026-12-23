@@ -98,6 +98,41 @@ describe("the editors", () => {
     });
   });
 
+  test("Other actions show named values and ranges for parameters that take them", async () => {
+    const set = rustSide();
+    const keymap = structuredClone(sofleKeymap);
+    keymap.others.push({
+      id: 99,
+      name: "Custom Lighting",
+      parameters: [
+        {
+          param1: [
+            { name: "Mode", value: { kind: "constant", value: 1 } },
+            { name: "Brightness", value: { kind: "constant", value: 2 } },
+          ],
+          param2: [{ name: "Level", value: { kind: "range", min: 0, max: 10 } }],
+        },
+      ],
+    });
+    inspect([Q], "ready", keymap);
+    await pick("Other actions");
+    await choose("Firmware action", "Custom Lighting");
+    await choose("First value", "Brightness");
+    expect(set.at(-1)?.action).toEqual({
+      kind: "other",
+      behavior: 99,
+      param1: { kind: "number", value: 2 },
+      param2: { kind: "number", value: 0 },
+    });
+    await userEvent.click(screen.getByRole("button", { name: /Increase Second value/u }));
+    expect(set.at(-1)?.action).toEqual({
+      kind: "other",
+      behavior: 99,
+      param1: { kind: "number", value: 2 },
+      param2: { kind: "number", value: 1 },
+    });
+  });
+
   test("a right-hand modifier key shows as its modifier, on the right, and keeps its side", async () => {
     const set = rustSide();
     inspect([RIGHT_COMMAND]);

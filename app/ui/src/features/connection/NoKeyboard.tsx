@@ -56,7 +56,7 @@ export function NoKeyboard() {
             {messages.format("connection.bluetooth")}
           </h3>
           <p>
-            {guide === null || guide.bluetoothHold === null
+            {guide?.bluetoothHold === null || guide?.bluetoothHold === undefined
               ? messages.format("connection.bluetooth-any")
               : messages.format("connection.bluetooth-keys", { key: guide.bluetoothHold })}
           </p>

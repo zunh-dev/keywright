@@ -118,7 +118,6 @@ impl KeyboardGuide {
 /// with none, the keyboard Keywright knows best, to show while none is connected. `null`
 /// for a keyboard without a pack, which gets generic words.
 #[tauri::command]
-#[specta::specta]
 #[must_use]
 pub fn keyboard_guide(pack: Option<String>) -> Option<KeyboardGuide> {
     let packs = support_packs::embedded();
@@ -145,7 +144,6 @@ pub async fn demo(session: &Session) -> Result<(), AppError> {
 ///
 /// Fails if the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn start_demo(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     demo(&app.session).await
 }
@@ -156,7 +154,6 @@ pub async fn start_demo(app: tauri::State<'_, AppState>) -> Result<(), AppError>
 ///
 /// Fails if the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn leave_demo(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.disconnect().await?)
 }
@@ -167,7 +164,6 @@ pub async fn leave_demo(app: tauri::State<'_, AppState>) -> Result<(), AppError>
 ///
 /// Fails if the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn session_retry(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.retry().await?)
 }
@@ -178,7 +174,6 @@ pub async fn session_retry(app: tauri::State<'_, AppState>) -> Result<(), AppErr
 ///
 /// Fails if there are none now, or the session has stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn keep_unsaved_changes(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.keep_unsaved_changes().await?)
 }
@@ -189,7 +184,6 @@ pub async fn keep_unsaved_changes(app: tauri::State<'_, AppState>) -> Result<(),
 ///
 /// Fails if there are none now, the backup fails, or the keyboard doesn't discard them.
 #[tauri::command]
-#[specta::specta]
 pub async fn discard_unsaved_changes(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.discard_unsaved_changes().await?)
 }
@@ -200,7 +194,6 @@ pub async fn discard_unsaved_changes(app: tauri::State<'_, AppState>) -> Result<
 ///
 /// Fails if there are none now, or the keyboard doesn't carry them out.
 #[tauri::command]
-#[specta::specta]
 pub async fn reapply_changes(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.reapply().await?)
 }
@@ -211,7 +204,6 @@ pub async fn reapply_changes(app: tauri::State<'_, AppState>) -> Result<(), AppE
 ///
 /// Fails if the keymap can't be changed now, or the keyboard doesn't discard them.
 #[tauri::command]
-#[specta::specta]
 pub async fn discard_changes(app: tauri::State<'_, AppState>) -> Result<(), AppError> {
     Ok(app.session.discard().await?)
 }

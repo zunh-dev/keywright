@@ -106,7 +106,7 @@ describe("searching keys", () => {
       focusSearch();
     });
     expect(document.activeElement).toBe(field);
-    if (!(field instanceof HTMLInputElement)) throw new Error("not a text field");
+    if (!(field instanceof HTMLInputElement)) throw new TypeError("not a text field");
     expect([field.selectionStart, field.selectionEnd]).toEqual([0, 4]);
   });
 

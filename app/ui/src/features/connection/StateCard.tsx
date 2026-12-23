@@ -52,7 +52,7 @@ export function StateCard({ session }: { session: SessionStatus }) {
   const messages = useMessages();
   // A keymap that was read before means the keyboard was edited over this connection.
   const hadKeymap = useStore((store) => store.keymap !== null);
-  const guide = useKeyboardGuide(session.pack);
+  const guide = useKeyboardGuide(session.pack ?? null);
   const offerBluetooth = useBluetoothBarred() && isSilent(session) && session.transport === "usb";
   const tryAgain = (
     <Button variant="primary" onPress={() => void retry()}>

@@ -94,6 +94,10 @@ export interface BoardEvents {
   readonly onType: (character: string) => void;
 }
 
+function renderItem(item: { id: string; placed: Placed }) {
+  return <Item textValue={item.placed.key.name}>{item.id}</Item>;
+}
+
 /**
  * A board of keycaps (design §5.6), as a list box. It's one tab stop, landing on the
  * field's key or the first; the arrow keys move by where keys are, Home and End go to the
@@ -118,7 +122,7 @@ export function BoardView({
   };
   const state = useListState({
     items,
-    children: (item) => <Item textValue={item.placed.key.name}>{item.id}</Item>,
+    children: renderItem,
     selectionMode: "single",
     selectedKeys: selected,
     onSelectionChange: (keys) => {

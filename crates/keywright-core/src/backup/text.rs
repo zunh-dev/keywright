@@ -145,8 +145,7 @@ impl ActionText {
             } => Self::Other {
                 behavior: behaviors
                     .get(behavior)
-                    .map(|behavior| behavior.name.clone())
-                    .unwrap_or_default(),
+                    .map_or_default(|behavior| behavior.name.clone()),
                 param1,
                 param2,
             },

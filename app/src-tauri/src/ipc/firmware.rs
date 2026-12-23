@@ -197,8 +197,7 @@ impl FirmwareState {
     fn hardware_id(&self) -> Vec<u8> {
         self.hardware_id
             .lock()
-            .map(|known| known.clone())
-            .unwrap_or_default()
+            .map_or_default(|known| known.clone())
     }
 }
 
@@ -514,7 +513,6 @@ pub fn open_window<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
 /// Fails if Keywright doesn't know how to update the keyboard, or the session has
 /// stopped.
 #[tauri::command]
-#[specta::specta]
 pub async fn firmware_guide(app: tauri::State<'_, AppState>) -> Result<FirmwareGuide, AppError> {
     app.firmware_guide().await
 }
@@ -526,7 +524,6 @@ pub async fn firmware_guide(app: tauri::State<'_, AppState>) -> Result<FirmwareG
 ///
 /// Fails if the keyboard isn't unlocked, or the backup can't be written.
 #[tauri::command]
-#[specta::specta]
 pub async fn firmware_back_up(app: tauri::State<'_, AppState>) -> Result<Option<String>, AppError> {
     app.firmware_back_up().await
 }
@@ -539,7 +536,6 @@ pub async fn firmware_back_up(app: tauri::State<'_, AppState>) -> Result<Option<
 /// Fails if the file isn't firmware the keyboard takes, or Keywright doesn't know the
 /// keyboard.
 #[tauri::command]
-#[specta::specta]
 pub async fn choose_firmware(
     handle: AppHandle,
     app: tauri::State<'_, AppState>,
@@ -568,7 +564,6 @@ pub async fn choose_firmware(
 /// Fails if no file is chosen for the half, an update is running, waiting is cancelled,
 /// or the copy, the restart or the half's coming back fails.
 #[tauri::command]
-#[specta::specta]
 pub async fn update_half(
     handle: AppHandle,
     app: tauri::State<'_, AppState>,
@@ -589,7 +584,6 @@ pub async fn update_half(
 
 /// Stops waiting for a half's drive (design §9.3, Cancel).
 #[tauri::command]
-#[specta::specta]
 #[expect(
     clippy::needless_pass_by_value,
     reason = "Tauri hands a command its arguments by value"

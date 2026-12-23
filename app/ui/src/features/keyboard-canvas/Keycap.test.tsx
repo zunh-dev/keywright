@@ -25,11 +25,12 @@ function face(keycap: KeycapData, more: Partial<Key> = {}): Key {
 }
 
 /**
- * A drawing's HTML, without the IDs React Aria makes up, which depend on what rendered
- * before: tests run in a random order.
+ * A drawing's HTML, without the IDs React Aria makes up (which depend on what rendered
+ * before: tests run in a random order) or CSS Modules' class attributes (whose hashes
+ * depend on the checkout path).
  */
 function html(container: HTMLElement): string {
-  return container.innerHTML.replaceAll(/ id="[^"]*"/gu, "");
+  return container.innerHTML.replaceAll(/ (?:id|class)="[^"]*"/gu, "");
 }
 
 /** Draws one key at the default size, 56 px. */
