@@ -90,7 +90,7 @@ checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 
 [[package]]
 name = "architecture-tests"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "cargo_metadata",
 ]
@@ -2197,7 +2197,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-app"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "keywright-core",
  "keywright-device",
@@ -2225,7 +2225,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "clap",
  "keywright-core",
@@ -2240,7 +2240,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "insta",
  "proptest",
@@ -2252,7 +2252,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-device"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "keywright-core",
  "keywright-sim",
@@ -2264,7 +2264,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-platform"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "libtest-mimic",
  "objc2",
@@ -2279,7 +2279,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-sim"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "keywright-core",
  "keywright-studio",
@@ -2289,7 +2289,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-studio"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "proptest",
  "proptest-derive",
@@ -2303,7 +2303,7 @@ dependencies = [
 
 [[package]]
 name = "keywright-transport"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bluest",
  "futures-core",
