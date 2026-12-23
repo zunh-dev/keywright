@@ -25,7 +25,7 @@ const FONT_DATA: (&str, &str) = ("font-src", "data:");
 /// The only addresses the UI may open: System Settings, and Keywright's user docs.
 const ALLOWED_OPENER_URLS: &[&str] = &[
     "x-apple.systempreferences:*",
-    "https://github.com/zunhdev/keywright/blob/main/docs/user/*",
+    "https://github.com/zunh-dev/keywright/blob/main/docs/user/*",
 ];
 
 fn config() -> Value {

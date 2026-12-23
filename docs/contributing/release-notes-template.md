@@ -25,7 +25,7 @@ Updating keeps your permissions: Bluetooth, removable drives (for firmware updat
 ### Check the download
 
 - `SHA256SUMS` lists the checksum of each file: `shasum -a 256 -c SHA256SUMS`.
-- Each file has a build provenance attestation: `gh attestation verify <file> --repo zunhdev/keywright`.
+- Each file has a build provenance attestation: `gh attestation verify <file> --repo zunh-dev/keywright`.
 
 ### Known limitations
 

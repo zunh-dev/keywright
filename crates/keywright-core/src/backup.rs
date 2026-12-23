@@ -319,7 +319,7 @@ impl Backup {
     #[must_use]
     pub fn to_toml(&self, rows: &[Row]) -> String {
         let mut lines = vec![
-            "# Keywright keymap backup. https://github.com/zunhdev/keywright".to_owned(),
+            "# Keywright keymap backup. https://github.com/zunh-dev/keywright".to_owned(),
             format!("format = {FORMAT}"),
             format!("created = {}", self.created),
             format!("app = {}", quote(&self.app)),

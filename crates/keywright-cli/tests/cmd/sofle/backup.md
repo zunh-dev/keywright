@@ -39,7 +39,7 @@ Waiting up to 2 minutes for it to be unlocked…
 $ keywright backup -
 Sofle Choc BT is locked. To unlock it, hold the raise key, then tap the B key.
 Waiting up to 2 minutes for it to be unlocked…
-# Keywright keymap backup. https://github.com/zunhdev/keywright
+# Keywright keymap backup. https://github.com/zunh-dev/keywright
 format = 1
 created = [..]
 app = "keywright [..]"

@@ -6,7 +6,7 @@ This page takes you from installing Keywright to your first changed key, saved o
 
 ### Download it
 
-1. On the [Releases page](https://github.com/zunhdev/keywright/releases), download `Keywright-<version>-aarch64-apple-darwin.zip`.
+1. On the [Releases page](https://github.com/zunh-dev/keywright/releases), download `Keywright-<version>-aarch64-apple-darwin.zip`.
 2. Open the zip, and **drag Keywright into Applications with Finder**. Move it before you open it: macOS runs an app it hasn't moved from a temporary copy, which causes problems later.
 3. Open Keywright. macOS says it can't check the app, because Keywright isn't signed by Apple. Click **Done**.
 4. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway** next to "Keywright was blocked". Confirm, and Keywright opens.
@@ -29,7 +29,7 @@ You need a Mac with Apple silicon and macOS 27.
 2. Get the code, and build it:
 
    ```sh
-   git clone https://github.com/zunhdev/keywright.git
+   git clone https://github.com/zunh-dev/keywright.git
    cd keywright
    mise trust && mise install
    mise run build

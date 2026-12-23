@@ -85,7 +85,7 @@ test("Report an Issue says when the browser didn't open", async () => {
   await shownReport();
   await userEvent.click(screen.getByRole("button", { name: "Copy and Open GitHub" }));
   expect((await screen.findByRole("alert")).textContent).toBe(
-    "Your browser didn't open the page. The diagnostics are copied: open a new issue at github.com/zunhdev/keywright, and paste them in.",
+    "Your browser didn't open the page. The diagnostics are copied: open a new issue at github.com/zunh-dev/keywright, and paste them in.",
   );
   expect(useStore.getState().reporting).toBe(true);
 });

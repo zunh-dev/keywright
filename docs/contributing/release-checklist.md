@@ -32,7 +32,7 @@ Start from a Mac where Keywright hasn't run, or reset what it has: quit it, dele
 2. **Its permissions.** With the Sofle off the Mac's cable, choose _Use Bluetooth_: macOS asks for Bluetooth; allow it. Turn on Settings › General › _Open at login_. Log out and in: Keywright opens. (For removable drives, File › Update Firmware… asks the first time a half's drive appears; the firmware section below does that, so do it here only if that section runs on this version.)
 3. **The update.** Download the candidate's zip with a browser, and drag Keywright into Applications over the old one. Open it: **Open Anyway** again, once.
 4. **What it kept.** Without being asked: Keywright connects over Bluetooth, Settings › Keyboard says it may use Bluetooth, _Open at login_ is still on, and after logging out and in, it opens. A firmware update's drive is read without asking, if removable drives were allowed before.
-5. **The download's checks.** In the folder with the candidate's files: `shasum -a 256 -c SHA256SUMS`, and `gh attestation verify <file> --repo zunhdev/keywright` for the zip and the CLI's archive.
+5. **The download's checks.** In the folder with the candidate's files: `shasum -a 256 -c SHA256SUMS`, and `gh attestation verify <file> --repo zunh-dev/keywright` for the zip and the CLI's archive.
 
 The first release has no previous one to update from: use two test releases instead, as [releasing.md](releasing.md) describes, and note it under _Last run_.
 
