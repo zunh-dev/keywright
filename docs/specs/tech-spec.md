@@ -409,7 +409,7 @@ After re-unlock or reconnect, the session re-reads the keymap and `check_unsaved
 - Actions are written in **ZMK-style text** (`kp LG(C)`), which tuners already know and which maps 1:1 to `.keymap` export (BAK-5). They are resolved by behavior **name** on import, never by device ID.
 
 ```toml
-# Keywright keymap backup. https://github.com/zunhdev/keywright
+# Keywright keymap backup. https://github.com/zunh-dev/keywright
 format = 1
 created = 2026-10-21T14:03:00Z
 app = "keywright 1.0.0"

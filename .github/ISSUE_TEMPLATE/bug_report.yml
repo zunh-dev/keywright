@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! For security problems, please use [private vulnerability reporting](https://github.com/zunhdev/keywright/security/advisories/new) instead.
+        Thanks for reporting! For security problems, please use [private vulnerability reporting](https://github.com/zunh-dev/keywright/security/advisories/new) instead.
   - type: textarea
     id: what-happened
     attributes:
