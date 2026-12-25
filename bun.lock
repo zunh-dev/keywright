@@ -49,6 +49,13 @@
         "typescript": "7.1.2",
       },
     },
+    "site": {
+      "name": "@keywright/site",
+      "devDependencies": {
+        "@types/bun": "1.5.0",
+        "typescript": "7.1.2",
+      },
+    },
   },
   "trustedDependencies": [],
   "packages": {
@@ -77,6 +84,8 @@
     "@internationalized/string": ["@internationalized/string@3.2.10", "", { "dependencies": { "@swc/helpers": "^0.5.0" } }, "sha512-PDx6//vHSpRnHfxqMqto11zQvhsaU74O3mKv2F/0eicGZcl9NLjQmGlbHz/LsJh5tLKp4A4L7ZVTzN1/MmMTvA=="],
 
     "@keywright/scripts": ["@keywright/scripts@workspace:scripts"],
+
+    "@keywright/site": ["@keywright/site@workspace:site"],
 
     "@keywright/ui": ["@keywright/ui@workspace:app/ui"],
 

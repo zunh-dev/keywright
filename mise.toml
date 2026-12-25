@@ -177,6 +177,14 @@ run = "bun audit"
 description = "Run everything CI requires"
 depends = ["lint", "test", "audit"]
 
+[tasks.site]
+description = "Build the Keywright website and user guide in site/dist"
+run = "bun site/build.ts"
+
+[tasks."site:dev"]
+description = "Preview the website locally"
+run = "bun --watch site/preview.ts"
+
 [tasks.dev]
 description = "Run the app, with the UI from Bun's dev server, which updates it as files change"
 depends = ["deps:ts"]

@@ -1,0 +1,178 @@
+<main id="main">
+  <section class="wrap hero" aria-labelledby="headline">
+    <div class="pitch">
+      <h1 id="headline">Remap your<br /><span>ZMK keyboard.</span></h1>
+      <p>
+        Change keys, shortcuts, and layers on your Mac. Try every edit live over USB or Bluetooth,
+        without rebuilding firmware.
+      </p>
+      <div class="actions">
+        <a class="button primary" id="mac-download" href="{{app}}">{{i:apple}}Download for Mac</a>
+        <a class="button primary" id="try-demo" href="#playground" hidden>
+          {{i:pointer}}<span>Try the demo</span>
+        </a>
+        <a class="button" href="/docs/">{{i:book}}Read the docs</a>
+      </div>
+      <div class="requirements">macOS 27 <b>·</b> Apple silicon <b>·</b> Free and open source</div>
+    </div>
+    <div class="art">
+      <img src="/assets/keycaps.webp" width="1536" height="1024" fetchpriority="high" alt="" />
+    </div>
+  </section>
+
+  <section class="wrap" id="playground" aria-label="Interactive keyboard playground">
+    <div class="demo" hidden>
+      <div class="toolbar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>Sofle Choc BT</strong>
+        <span class="tag">Interactive demo</span>
+        <div class="controls">
+          <button id="undo-edit" disabled aria-label="Undo last edit">
+            {{i:undo}}<span>Undo</span>
+          </button>
+          <button id="reset" aria-label="Reset demo">{{i:retry}}<span>Reset</span></button>
+        </div>
+      </div>
+      <div class="editor">
+        <div class="layers">
+          <h2>Layers</h2>
+          <div id="layers" role="group" aria-label="Select a layer"></div>
+        </div>
+        <div class="canvas">
+          <div class="halves" role="group" aria-label="Show keyboard half">
+            <button id="left">Left half</button><button id="right">Right half</button>
+          </div>
+          <div class="board">
+            <div
+              id="keys"
+              role="group"
+              aria-label="Keyboard. Use arrow keys to select a key."
+            ></div>
+          </div>
+          <div class="hint">{{i:pointer}} Select a key, then choose an action</div>
+        </div>
+        <div class="inspector">
+          <h2>Selected key</h2>
+          <div class="selection" aria-live="polite" aria-atomic="true">
+            <span id="cap"></span><span id="assignment"></span>
+          </div>
+          <h2>Assign an action</h2>
+          <div id="assign" role="group" aria-label="Assign an action"></div>
+        </div>
+      </div>
+      <div class="sr" role="status" id="status"></div>
+    </div>
+    <a class="capture fallback" href="/images/action-picker.png"
+      ><img
+        src="/images/action-picker.png"
+        width="1400"
+        height="886"
+        alt="The Keywright editor and its action picker"
+    /></a>
+    <div class="caption">
+      <span>Keebart Sofle Choc Pro BT <b>·</b> <span id="local">Demo keyboard</span></span>
+      <a href="/docs/changing-keys/">Editing guide {{i:arrow}}</a>
+    </div>
+  </section>
+
+  <section class="wrap features" id="features" aria-labelledby="tour">
+    <div>
+      <h2 id="tour">A closer look<span>.</span></h2>
+      <div class="tour-list">{{features}}</div>
+    </div>
+    <figure>
+      <a class="capture" href="/images/mac-actions.png">
+        <img
+          id="shot"
+          loading="lazy"
+          src="/images/mac-actions.png"
+          width="1400"
+          height="886"
+          alt="The Mac actions picker in Keywright"
+        />
+        <span>{{i:expand}}</span>
+      </a>
+    </figure>
+  </section>
+
+  <div class="band">
+    <section class="wrap install" id="install" aria-labelledby="get">
+      <div>
+        <h2 id="get">Get Keywright<span>.</span></h2>
+        <p>
+          For macOS 27 on Apple silicon. Connect your Keebart Sofle Choc Pro BT or choose
+          <strong>Explore Without a Keyboard</strong> to try a simulated Sofle.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="{{app}}">{{i:download}}Download v{{version}}</a>
+          <a class="more" href="/docs/#install-keywright">Installation guide {{i:arrow}}</a>
+        </div>
+        <p class="small">
+          On first launch, follow the <a href="/docs/#download-it">Open Anyway steps</a>. Apple
+          hasn’t notarized this build. <a href="{{checksums}}">Checksums</a>
+        </p>
+      </div>
+      <div class="terminal">
+        <div class="terminal-title">
+          {{i:prompt}} Command line <a href="{{cli}}">Download CLI {{i:download}}</a>
+        </div>
+        <pre><code><b>$</b> keywright status
+Sofle Choc BT
+  Connection  USB
+  Lock        Unlocked
+  Changes     Saved
+
+<b>$</b> keywright backup my-sofle.keywright
+<b>$</b> keywright diff my-sofle.keywright</code></pre>
+        <a class="more" href="/docs/command-line/">CLI reference {{i:arrow}}</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap faq" id="faq" aria-labelledby="questions">
+    <h2 id="questions">Common questions<span>.</span></h2>
+    <div>
+      <details>
+        <summary>Which keyboards work with Keywright?</summary>
+        <p>
+          Keywright currently supports the
+          <a href="https://www.keebart.com/products/sofle-wireless">Keebart Sofle Choc Pro BT</a>
+          with ZMK Studio. Plug the left half into your Mac or pair it over Bluetooth.
+          <a href="/docs/#the-first-time-setup">Connection guide</a>
+        </p>
+      </details>
+      <details>
+        <summary>Can I undo a change?</summary>
+        <p>
+          Press ⌘Z to undo, or discard all your unsaved changes. Save shows a list of edits before
+          you commit them to the keyboard. You can also
+          <a href="/docs/backups/">restore an automatic backup</a>.
+        </p>
+      </details>
+      <details>
+        <summary>Do I need to keep Keywright open?</summary>
+        <p>
+          Saved changes live on the keyboard, even after it sleeps. The Mac-specific
+          <a href="/docs/changing-keys/#the-globe-key">Globe key</a> mapping and menu bar battery
+          indicator need Keywright running.
+        </p>
+      </details>
+      <details>
+        <summary>Can I create macros or combos?</summary>
+        <p>
+          The Sofle’s stock firmware doesn’t expose those settings for live edits. You can assign
+          shortcuts, Mac actions and tap &amp; hold keys. See
+          <a href="/docs/known-limitations/">known limitations</a> for the full list.
+        </p>
+      </details>
+      <details>
+        <summary>Does Keywright monitor my typing?</summary>
+        <p>
+          The shortcut recorder listens in the app window while you’re recording. It doesn’t need
+          Input Monitoring or Accessibility permissions. Choose system shortcuts like ⌘Space from
+          <a href="/docs/changing-keys/#mac-actions">Mac actions</a>.
+        </p>
+      </details>
+    </div>
+  </section>
+</main>
