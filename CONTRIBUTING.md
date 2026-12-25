@@ -8,6 +8,7 @@ Thanks for your interest! Keywright isn't released yet, but it works with its fi
 - [Testing](docs/contributing/testing.md): the tests at each layer, the simulated keyboard, UI tests, fuzzing, and tests on a real keyboard.
 - [How to add a keyboard support pack](docs/contributing/support-packs.md).
 - [How to add a Mac action preset](docs/contributing/mac-action-presets.md).
+- [Website](site/README.md), including the local preview and how to publish the user guide.
 - [Releasing](docs/contributing/releasing.md), with the [release checklist](docs/contributing/release-checklist.md).
 - The [specs](docs/specs/) say what Keywright does and how it's built, and the [architecture decisions](docs/adr/README.md) why.
 

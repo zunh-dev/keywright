@@ -14,5 +14,9 @@ mutants.out.old/
 # The UI build, which the app embeds
 /app/ui/dist/
 
+# Static website and local Cloudflare state
+/site/dist/
+/.wrangler/
+
 # Tauri's generated schemas and permissions
 /app/src-tauri/gen/

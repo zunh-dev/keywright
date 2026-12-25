@@ -4,6 +4,9 @@
   "ignoreBinaries": ["rustfmt"],
   "ignoreDependencies": ["react-refresh"],
   "workspaces": {
+    "site": {
+      "entry": ["src/*.ts"]
+    },
     "app/ui": {
       "entry": ["src/main.tsx", "src/gallery/main.tsx"]
     }

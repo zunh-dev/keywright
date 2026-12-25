@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="color-scheme" content="light dark" />
+    {{robots}}
+    <link rel="canonical" href="{{canonical}}" />
+    <meta property="og:url" content="{{canonical}}" />
+    <meta property="og:site_name" content="Keywright" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="{{origin}}/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/assets/theme.js"></script>
+    <link href="/assets/site.css" rel="stylesheet" />
+    <link href="/assets/{{kind}}.css" rel="stylesheet" />
+    <script defer src="/assets/site.js"></script>
+    {{module}}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {{icons}}
+    <header class="masthead">
+      <div class="wrap head">
+        <a href="/" class="brand"
+          ><img src="/assets/mark.svg" width="34" height="34" alt="" />Keywright</a
+        >
+        <a href="{{release}}" class="version" aria-label="Release notes for v{{version}}"
+          >v{{version}}</a
+        >
+        <nav aria-label="Main" id="nav">
+          <a href="/#playground">Playground</a>
+          <a href="/#features">Features</a>
+          <a href="/#install">Install</a>
+          <a href="/docs/" {{current}}>Docs</a>
+        </nav>
+        <div class="tools">
+          <a class="github" href="{{repo}}" aria-label="Keywright on GitHub"
+            >{{i:github}}<span>GitHub</span>{{i:external}}</a
+          >
+          <button id="theme" class="icon" hidden aria-label="Switch theme">
+            {{i:sun}}{{i:moon}}
+          </button>
+          <button
+            id="nav-toggle"
+            class="icon"
+            aria-label="Navigation"
+            aria-expanded="false"
+            aria-controls="nav"
+            hidden
+          >
+            {{i:bars}}{{i:cross}}
+          </button>
+        </div>
+      </div>
+    </header>
+    {{main}}
+    <footer>
+      <div class="wrap foot">
+        <a href="/" class="brand"
+          ><img src="/assets/mark.svg" width="27" height="27" alt="" />Keywright</a
+        >
+        <span
+          >Licensed under <a href="{{repo}}/blob/main/LICENSE-MIT">MIT</a> or
+          <a href="{{repo}}/blob/main/LICENSE-APACHE">Apache-2.0</a></span
+        >
+        <nav aria-label="Footer">
+          <a href="/docs/">Docs</a><a href="{{release}}">Releases</a><a href="{{repo}}">GitHub</a
+          ><a href="#top">Back to top ↑</a>
+        </nav>
+      </div>
+    </footer>
+    <dialog id="viewer" aria-label="Screenshot">
+      <form method="dialog">
+        <button class="icon" aria-label="Close screenshot">{{i:cross}}</button>
+      </form>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>

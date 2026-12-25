@@ -4,7 +4,8 @@
   "workspaces": {
     "packages": [
       "app/ui",
-      "scripts"
+      "scripts",
+      "site"
     ]
   },
   "type": "module",
