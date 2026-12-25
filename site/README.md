@@ -22,6 +22,8 @@ The build only needs Bun and the checked-in files. It writes to `site/dist/`. Th
 
 ## Hosting
 
-[wrangler.jsonc](../wrangler.jsonc) configures Cloudflare Workers Static Assets for `keywright.zunh.dev`. Use the repository root, `main` for production, `bun site/build.ts` as the build command, and `bunx wrangler@4 deploy` as the deploy command. Branch previews built with `WORKERS_CI=1` and a non-main `WORKERS_CI_BRANCH` get a noindex directive. The static files include a content security policy in [\_headers](src/_headers), a 404 page, robots.txt and a sitemap.
+[wrangler.jsonc](../wrangler.jsonc) configures Cloudflare Workers Static Assets for `keywright.zunh.dev`. In Workers Builds, use the repository root, `main` for production and the Bun version from [mise.toml](../mise.toml) for `BUN_VERSION`. Set the build command to `bun site/build.ts`, the deploy command to `npx -y wrangler@4 deploy` and the preview command to `npx -y wrangler@4 preview`. The build needs no dependency installation.
+
+Branch previews built with `WORKERS_CI=1` and a non-main `WORKERS_CI_BRANCH` get a noindex directive. The static files include a content security policy in [\_headers](src/_headers), a 404 page, robots.txt and a sitemap.
 
 For another hostname, update the route in the Wrangler configuration, the origin in the builder and the expected URLs in its tests.

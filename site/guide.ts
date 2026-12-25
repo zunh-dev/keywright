@@ -22,17 +22,21 @@ const groups = [
 ] as const;
 
 const pathFor = (file: string) => (file === "getting-started" ? "/docs/" : `/docs/${file}/`);
-const plain = (html: string) =>
+const entities: Record<string, string> = {
+  "&amp;": "&",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&lt;": "<",
+  "&gt;": ">",
+};
+
+export const plain = (html: string) =>
   html
     .replaceAll("{{i:expand}}", "")
     .replaceAll(/<[^>]+>/gu, " ")
     .replaceAll(/\s+/gu, " ")
     .trim()
-    .replaceAll("&amp;", "&")
-    .replaceAll("&quot;", '"')
-    .replaceAll("&#39;", "'")
-    .replaceAll("&lt;", "<")
-    .replaceAll("&gt;", ">");
+    .replaceAll(/&(?:amp|quot|#39|lt|gt);/gu, (entity) => entities[entity] ?? entity);
 
 // Reserve the right amount of space before lazy screenshots load. Otherwise a
 // deep link can move offscreen when an earlier screenshot arrives.
@@ -103,7 +107,7 @@ export async function guide() {
             .filter((ch) => files.some((file) => file === ch.file))
             .map(
               (ch) =>
-                `<a href="${ch.url}" ${ch === item ? 'aria-current="page"' : ""}>${ch.title}</a>`,
+                `<a href="${ch.url}" ${ch === item ? 'aria-current="page"' : ""}>${Bun.escapeHTML(ch.title)}</a>`,
             )
             .join("")}`,
       )
@@ -118,12 +122,12 @@ export async function guide() {
           <nav aria-label="Chapters" id="chapters">${sidebar}</nav>
         </aside>
         <article>
-          <div class="crumb"><a href="/docs/">Docs</a> <span>/</span> ${item.title}</div>
+          <div class="crumb"><a href="/docs/">Docs</a> <span>/</span> ${Bun.escapeHTML(item.title)}</div>
           ${item.html}
           <div class="edit"><a href="{{repo}}/blob/main/docs/user/${item.file}.md">View on GitHub {{i:external}}</a></div>
           <nav class="pager" aria-label="Continue reading">
-            ${prev ? `<a href="${prev.url}"><small>← Previous</small>${prev.title}</a>` : ""}
-            ${next ? `<a rel="next" href="${next.url}"><small>Next →</small>${next.title}</a>` : ""}
+            ${prev ? `<a href="${prev.url}"><small>← Previous</small>${Bun.escapeHTML(prev.title)}</a>` : ""}
+            ${next ? `<a rel="next" href="${next.url}"><small>Next →</small>${Bun.escapeHTML(next.title)}</a>` : ""}
           </nav>
         </article>
         ${item.outline.length > 0 ? `<nav class="outline" aria-label="On this page"><h2>On this page</h2>${item.outline.join("")}</nav>` : ""}

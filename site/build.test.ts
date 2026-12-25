@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { build } from "./build.ts";
+import { plain } from "./guide.ts";
 
 const output = await mkdtemp(join(tmpdir(), "keywright-site-"));
 const read = (file: string) => Bun.file(join(output, file)).text();
@@ -12,6 +13,10 @@ beforeAll(async () => {
 });
 afterAll(async () => {
   await rm(output, { recursive: true, force: true });
+});
+
+test("search text decodes HTML entities exactly once", () => {
+  expect(plain("<code>&lt;key&gt; &amp; &amp;lt; &amp;quot;</code>")).toBe("<key> & &lt; &quot;");
 });
 
 test("every chapter is reachable from the guide and searchable", async () => {
